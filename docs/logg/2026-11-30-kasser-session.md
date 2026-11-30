@@ -18,18 +18,15 @@
 
 | Steg | Innhold | Status |
 |---|---|---|
-| 1 | Google-innlogging | 🟡 Koden er ferdig og committet. Google-klienten og Supabase-provideren er satt opp. |
+| 1 | Google-innlogging | ✅ Testet lokalt: Konto viste «Du har skrivetilgang». Google ble koblet til samme bruker, så admin-tilgangen er beholdt. |
 | 2 | Database del A + pgTAP-test | ⏳ Neste |
 | 3–8 | Se planen | ⏳ |
 
 ### Gjenstår av steg 1 (gjør før steg 2)
-- [ ] Supabase → **Authentication → URL Configuration**:
+- [x] Supabase → **Authentication → URL Configuration**:
   - Site URL: `https://pantelappen-app.vercel.app`
   - Redirect URLs: `http://localhost:5173/**` og `https://pantelappen-app.vercel.app/**`
-- [ ] Logg inn med Google på `localhost:5173/logg-inn` og noter hva Konto viser:
-  - **«Du har skrivetilgang»**: samme bruker som før.
-  - **«ingen skrivetilgang»** og en bruker-ID: ny bruker, som gjøres til eier i steg 2.
-- [ ] Bestem hvilken Google-konto som skal eie klassens kasse: jobbkonto eller privat konto.
+- [x] Logg inn med Google på `localhost:5173/logg-inn`: **«Du har skrivetilgang»** (samme bruker som før).
 - [ ] Google Auth Platform → **Audience → Test users**: legg til kontoene som skal teste (maks 100). Appen står bevisst på «Testing» under utviklingen, og da kan bare testbrukere logge inn. Publisering flyttes til steg 7.
 - [ ] Test med en elev- eller lærerkonto fra skolen. Skoler kan blokkere innlogging i andre apper.
 - [ ] Slett den nedlastede JSON-filen med client secret.
@@ -52,8 +49,8 @@
 2. Lim inn og fyll ut:
    ```
    Steg 2 i docs/plan/2026-11-30-kasser-plan.md: database del A + pgTAP-test 01_kasser_test.sql.
-   Ferdig når: alle pgTAP-tester består, én kasse finnes, alle rader har group_id, og Google-kontoen min er owner.
+   Ferdig når: alle pgTAP-tester består, én kasse finnes, alle rader har group_id, og min eksisterende bruker (fra admins) er owner.
    Utenfor scope: frontend (steg 3).
-   Testet forrige steg: Google-innlogging <OK / feil + melding>. Konto viste «<skrivetilgang / ingen skrivetilgang>».
+   Testet forrige steg: Google-innlogging OK lokalt. Konto viste «Du har skrivetilgang» (samme bruker som før).
    pgtap aktivert: <ja/nei>.
    ```
