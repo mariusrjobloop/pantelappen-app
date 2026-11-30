@@ -7,6 +7,7 @@ import { Card } from '../components/ui/Card'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { PantForm } from '../components/sections/register/PantForm'
 import { ExpenseForm } from '../components/sections/register/ExpenseForm'
+import { useActiveGroup } from '../hooks/useActiveGroup'
 import { useAuth } from '../hooks/useAuth'
 import { authText } from '../lib/content/auth'
 import { registerText } from '../lib/content/forms'
@@ -17,14 +18,15 @@ type Kind = 'pant' | 'expense'
 const EXPENSE_PARAM = 'utgift'
 
 export function RegisterPage() {
-  const { status, isAdmin } = useAuth()
+  const { status } = useAuth()
+  const { status: groupStatus, canWrite } = useActiveGroup()
   const [searchParams, setSearchParams] = useSearchParams()
   const kind: Kind = searchParams.get('type') === EXPENSE_PARAM ? 'expense' : 'pant'
 
   const setKind = (next: Kind) =>
     setSearchParams(next === 'expense' ? { type: EXPENSE_PARAM } : {}, { replace: true })
 
-  if (status === 'loading' || (status === 'signedIn' && isAdmin === null)) {
+  if (status === 'loading' || groupStatus === 'loading') {
     return (
       <p role="status" className="text-ink-muted">
         {authText.checking}
@@ -32,7 +34,7 @@ export function RegisterPage() {
     )
   }
 
-  if (!isAdmin) {
+  if (status !== 'signedIn') {
     return (
       <>
         <PageHeader title={registerText.title} />
@@ -41,6 +43,16 @@ export function RegisterPage() {
             {registerText.needLoginLink}
           </ButtonLink>
         </Alert>
+      </>
+    )
+  }
+
+  // Leser, eller ikke med i noen kasse. Databasen avviser uansett skriving (RLS).
+  if (!canWrite) {
+    return (
+      <>
+        <PageHeader title={registerText.title} />
+        <Alert title={registerText.noPermission} />
       </>
     )
   }

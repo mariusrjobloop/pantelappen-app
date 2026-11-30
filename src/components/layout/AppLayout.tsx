@@ -5,14 +5,16 @@ import { IconBadge } from '../ui/IconBadge'
 import { BottomNav } from './BottomNav'
 import { TopNav } from './TopNav'
 import { resolveNavItems } from './navigation'
+import { useActiveGroup } from '../../hooks/useActiveGroup'
 import { useAuth } from '../../hooks/useAuth'
 import { appContent } from '../../lib/content/common'
 
 const MAIN_ID = 'hovedinnhold'
 
 export function AppLayout() {
-  const { status, isAdmin } = useAuth()
-  const items = resolveNavItems(isAdmin, status === 'signedIn')
+  const { status } = useAuth()
+  const { canWrite, activeGroup } = useActiveGroup()
+  const items = resolveNavItems(canWrite, status === 'signedIn')
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -24,7 +26,7 @@ export function AppLayout() {
             <IconBadge icon={Recycle} tone="green" size="md" className="-rotate-6" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{appContent.wordmark}</span>
-              <span className="mt-1 text-sm text-ink-muted">{appContent.tagline}</span>
+              <span className="mt-1 text-sm text-ink-muted">{activeGroup?.name ?? appContent.tagline}</span>
             </span>
           </NavLink>
           <TopNav items={items} />

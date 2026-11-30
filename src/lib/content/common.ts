@@ -17,6 +17,11 @@ export const dataStatusText = {
     detailsLabel: 'Teknisk feilmelding',
     retry: 'Prøv igjen',
   },
+  noGroup: {
+    signedOut: 'Logg inn for å se kassen.',
+    signedIn: 'Du er ikke med i noen kasse ennå.',
+    loginLink: 'Gå til innlogging',
+  },
   notConfigured: {
     title: 'Databasen er ikke koblet til',
     body: 'Kopier .env.example til .env, fyll inn Supabase-adressen og nøkkelen, og start utviklingsserveren på nytt.',
@@ -26,15 +31,15 @@ export const dataStatusText = {
 type NavItem = {
   to: string
   label: string
-  /** 'admin' = vises bare for admin. 'all' = alltid. */
-  visibleFor: 'all' | 'admin'
+  /** 'writer' = bare for eier og redigerer. 'all' = alltid. */
+  visibleFor: 'all' | 'writer'
 }
 
 export const navItems: readonly NavItem[] = [
   { to: '/', label: 'Oversikt', visibleFor: 'all' },
   { to: '/historikk', label: 'Historikk', visibleFor: 'all' },
   { to: '/utgifter', label: 'Utgifter', visibleFor: 'all' },
-  { to: '/registrer', label: 'Registrer', visibleFor: 'admin' },
+  { to: '/registrer', label: 'Registrer', visibleFor: 'writer' },
 ]
 
 /** Siste menypunkt: endrer tekst etter om man er logget inn. */

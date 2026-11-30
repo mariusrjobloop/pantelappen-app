@@ -3,14 +3,14 @@ import { getSupabase } from '../lib/supabase'
 import { toUserMessage } from './useCreateEntry'
 import { expensesQueryKey } from './useExpenses'
 import { pantEntriesQueryKey } from './usePantEntries'
-import type { ExpenseUpdate, PantEntryUpdate } from '../types/models'
+import type { ExpenseChanges, PantEntryChanges } from '../types/models'
 
 export type EntryKind = 'pant' | 'expense'
 
 export function useUpdatePant() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, changes }: { id: string; changes: PantEntryUpdate }) => {
+    mutationFn: async ({ id, changes }: { id: string; changes: PantEntryChanges }) => {
       const { data, error } = await getSupabase()
         .from('pant_entries')
         .update(changes)
@@ -27,7 +27,7 @@ export function useUpdatePant() {
 export function useUpdateExpense() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, changes }: { id: string; changes: ExpenseUpdate }) => {
+    mutationFn: async ({ id, changes }: { id: string; changes: ExpenseChanges }) => {
       const { data, error } = await getSupabase()
         .from('expenses')
         .update(changes)

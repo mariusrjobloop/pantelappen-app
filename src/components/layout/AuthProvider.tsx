@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import type { Session } from '@supabase/supabase-js'
 import { AuthContext, type AuthState, type SignInResult } from '../../lib/auth/AuthContext'
 import { safeReturnPath } from '../../lib/auth/returnPath'
@@ -23,21 +23,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  const userId = session?.user.id ?? null
-
-  const adminQuery = useQuery({
-    queryKey: ['is_admin', userId],
-    enabled: userId !== null,
-    // Ikke husk svaret for alltid: blir brukeren lagt til i admins etter innlogging,
-    // skal appen fange det opp når fanen får fokus igjen eller ved «Sjekk på nytt».
-    staleTime: 0,
-    queryFn: async () => {
-      const { data, error } = await getSupabase().rpc('is_admin')
-      if (error) throw new Error(error.message)
-      return data === true
-    },
-  })
-
   const signIn = useCallback(async (email: string, password: string): Promise<SignInResult> => {
     const { error } = await getSupabase().auth.signInWithPassword({ email, password })
     if (!error) return { ok: true }
@@ -58,42 +43,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { ok: true }
   }, [])
 
-  const recheckAdmin = useCallback(() => {
-    void queryClient.invalidateQueries({ queryKey: ['is_admin'] })
-  }, [queryClient])
-
   const signOut = useCallback(async () => {
     await getSupabase().auth.signOut()
-    // Hent data på nytt uten admin-rettigheter
-    queryClient.removeQueries({ queryKey: ['is_admin'] })
-    await queryClient.invalidateQueries()
+    // Fjern alt som er hentet (kasser og tall), så neste bruker på samme maskin ikke ser det
+    queryClient.clear()
   }, [queryClient])
 
   const value = useMemo<AuthState>(
     () => ({
       status: session === undefined ? 'loading' : session ? 'signedIn' : 'signedOut',
       user: session?.user ?? null,
-      // Feiler sjekken (f.eks. mangler is_admin() i databasen), behandles brukeren som ikke-admin
-      // i stedet for å vise «Sjekker …» for alltid. Feilen vises på Konto-siden.
-      isAdmin: session ? (adminQuery.isError ? false : (adminQuery.data ?? null)) : false,
-      adminCheckError: adminQuery.error?.message ?? null,
-      isCheckingAdmin: adminQuery.isFetching,
       signIn,
       signInWithGoogle,
       signOut,
-      recheckAdmin,
     }),
-    [
-      session,
-      adminQuery.data,
-      adminQuery.isError,
-      adminQuery.error,
-      adminQuery.isFetching,
-      signIn,
-      signInWithGoogle,
-      signOut,
-      recheckAdmin,
-    ],
+    [session, signIn, signInWithGoogle, signOut],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

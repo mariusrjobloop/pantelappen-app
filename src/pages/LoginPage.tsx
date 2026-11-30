@@ -7,13 +7,14 @@ import { Button } from '../components/ui/Button'
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { Card } from '../components/ui/Card'
 import { TextField } from '../components/ui/TextField'
+import { useActiveGroup } from '../hooks/useActiveGroup'
 import { useAuth } from '../hooks/useAuth'
 import { authText } from '../lib/content/auth'
 import { loginContent } from '../lib/content/pages'
 
 export function LoginPage() {
-  const { status, user, isAdmin, adminCheckError, isCheckingAdmin, recheckAdmin, signIn, signInWithGoogle, signOut } =
-    useAuth()
+  const { status, user, signIn, signInWithGoogle, signOut } = useAuth()
+  const group = useActiveGroup()
 
   if (status === 'loading') {
     return (
@@ -29,27 +30,35 @@ export function LoginPage() {
         <PageHeader title={loginContent.signedInTitle} />
         <Card heading={authText.signedInAs(user.email ?? '')} icon={UserRound} iconTone="yellow" className="max-w-2xl">
           <div className="mt-6 flex flex-col items-start gap-5">
-            {isAdmin === null && (
+            {group.status === 'loading' && (
               <p role="status" className="text-ink-muted">
                 {authText.checking}
               </p>
             )}
-            {isAdmin === true && (
+            {group.status === 'ready' && group.canWrite && group.activeGroup && (
               <>
-                <Alert tone="success" title={authText.adminYes} />
+                <Alert tone="success" title={authText.canWrite(group.activeGroup.name)} />
                 <ButtonLink to="/registrer" icon={CirclePlus} size="lg">
                   {authText.goToRegister}
                 </ButtonLink>
               </>
             )}
-            {isAdmin === false && (
-              <Alert title={adminCheckError ? authText.adminCheckFailed : authText.adminNo}>
-                {adminCheckError && <code className="text-ink-muted">{adminCheckError}</code>}
+            {(group.status === 'error' || (group.status === 'ready' && !group.canWrite)) && (
+              <Alert
+                title={
+                  group.status === 'error'
+                    ? authText.accessCheckFailed
+                    : group.activeGroup
+                      ? authText.readOnly(group.activeGroup.name)
+                      : authText.noGroup
+                }
+              >
+                {group.error && <code className="text-ink-muted">{group.error.message}</code>}
                 <p>
                   {authText.userIdLabel}: <code className="font-semibold break-all select-all">{user.id}</code>
                 </p>
-                <Button variant="secondary" icon={RotateCcw} disabled={isCheckingAdmin} onClick={recheckAdmin}>
-                  {isCheckingAdmin ? authText.rechecking : authText.recheck}
+                <Button variant="secondary" icon={RotateCcw} onClick={group.refetch}>
+                  {authText.recheck}
                 </Button>
               </Alert>
             )}

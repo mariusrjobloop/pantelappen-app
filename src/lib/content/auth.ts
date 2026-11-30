@@ -20,12 +20,13 @@ export const authText = {
     'E-postadressen er ikke bekreftet. I Supabase: Authentication → Users → velg brukeren → «Confirm email» (eller opprett den på nytt med «Auto Confirm User»).',
   recheck: 'Sjekk tilgang på nytt',
   rechecking: 'Sjekker …',
-  adminCheckFailed: 'Klarte ikke å sjekke tilgangen mot databasen.',
-  userIdLabel: 'Bruker-ID (til admins-tabellen)',
+  accessCheckFailed: 'Klarte ikke å hente kassene dine fra databasen.',
+  userIdLabel: 'Bruker-ID (til eieren av kassen)',
   checking: 'Sjekker innlogging …',
   signedInAs: (email: string) => `Du er logget inn som ${email}.`,
-  adminYes: 'Du har skrivetilgang og kan registrere pant og utgifter.',
-  adminNo:
-    'Denne brukeren har ikke skrivetilgang. Legg den til i admins-tabellen i Supabase (se README, punkt 5).',
+  canWrite: (groupName: string) => `Du har skrivetilgang i «${groupName}» og kan registrere pant og utgifter.`,
+  readOnly: (groupName: string) =>
+    `Du kan se «${groupName}», men ikke registrere. Be eieren av kassen om skrivetilgang.`,
+  noGroup: 'Du er ikke med i noen kasse ennå.',
   goToRegister: 'Gå til registrering',
 } as const

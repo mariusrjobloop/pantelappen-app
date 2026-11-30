@@ -493,6 +493,11 @@ on conflict (group_id, user_id) do nothing;
 
 commit;
 
+-- Be API-et (PostgREST) lese skjemaet på nytt, så de nye tabellene og
+-- funksjonene kan brukes fra appen med en gang. Uten denne kan appen få
+-- «Could not find the table 'public.group_members' in the schema cache».
+notify pgrst, 'reload schema';
+
 
 -- ---------------------------------------------------------------------
 -- Kontroll: forventet 1 kasse, 0 rader uten kasse, og eiere = admins

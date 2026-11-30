@@ -17,9 +17,9 @@ const icons: Record<string, LucideIcon> = {
 }
 
 /** Menypunktene brukeren skal se, i samme rekkefølge for topp- og bunnmeny. */
-export function resolveNavItems(isAdmin: boolean | null, signedIn: boolean): ResolvedNavItem[] {
+export function resolveNavItems(canWrite: boolean, signedIn: boolean): ResolvedNavItem[] {
   const items: ResolvedNavItem[] = navItems
-    .filter((item) => item.visibleFor === 'all' || isAdmin === true)
+    .filter((item) => item.visibleFor === 'all' || canWrite)
     .map((item) => ({ to: item.to, label: item.label, icon: icons[item.to], primary: item.to === '/registrer' }))
 
   items.push({

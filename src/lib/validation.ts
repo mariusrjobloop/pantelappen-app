@@ -1,6 +1,6 @@
 import { parseKronerToOre } from './format'
 import { validationText as t } from './content/forms'
-import type { ExpenseInsert, PantEntryInsert } from '../types/models'
+import type { ExpenseDraft, PantEntryDraft } from '../types/models'
 
 /** Samme grenser som i supabase/schema.sql, så brukeren får feilen før databasen sier nei. */
 export const MAX_AMOUNT_ORE = 10_000_000 // 100 000 kr
@@ -38,7 +38,7 @@ export type PantField = keyof PantFormValues
 export function validatePantForm(
   values: PantFormValues,
   todayIso: string,
-): ValidationResult<PantField, PantEntryInsert> {
+): ValidationResult<PantField, PantEntryDraft> {
   const errors: FieldErrors<PantField> = {}
 
   const amount = validateAmount(values.amount)
@@ -64,7 +64,7 @@ export type ExpenseField = keyof ExpenseFormValues
 export function validateExpenseForm(
   values: ExpenseFormValues,
   todayIso: string,
-): ValidationResult<ExpenseField, ExpenseInsert> {
+): ValidationResult<ExpenseField, ExpenseDraft> {
   const errors: FieldErrors<ExpenseField> = {}
 
   const amount = validateAmount(values.amount)

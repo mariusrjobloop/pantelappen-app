@@ -1,7 +1,7 @@
 import { ArrowDownLeft, ArrowUpRight, History, Plus, ShoppingBag, TriangleAlert, Wallet } from 'lucide-react'
 import { Card } from '../../ui/Card'
 import { RoundAction } from '../../ui/RoundAction'
-import { useAuth } from '../../../hooks/useAuth'
+import { useActiveGroup } from '../../../hooks/useActiveGroup'
 import { dashboardText } from '../../../lib/content/dashboard'
 import { formatKroner } from '../../../lib/format'
 import type { DashboardSummary } from '../../../lib/stats'
@@ -13,7 +13,7 @@ type BalanceCardProps = {
 }
 
 export function BalanceCard({ summary }: BalanceCardProps) {
-  const { isAdmin } = useAuth()
+  const { canWrite } = useActiveGroup()
   const isNegative = summary.balanceOre < 0
 
   return (
@@ -48,7 +48,7 @@ export function BalanceCard({ summary }: BalanceCardProps) {
 
       <nav aria-label={text.actionsLabel} className="mt-6">
         <ul className="flex flex-wrap gap-6">
-          {isAdmin === true ? (
+          {canWrite ? (
             <>
               <li>
                 <RoundAction to="/registrer" icon={Plus} label={text.actions.pant} />

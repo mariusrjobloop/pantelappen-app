@@ -102,6 +102,8 @@ Two migration files, so the live app keeps working until cutover:
   - **insert/update:** `private.can_write_group(group_id)`, applied in both `using` and `with check`
 - Swap the table-level grants for column-level grants (rule 6).
 - `revoke all … from anon`, then drop `is_admin()` and the `admins` table.
+- End with `notify pgrst, 'reload schema';` so the API sees the changes at once.
+- **Before running:** check that the SQL Editor is open in the same project as `VITE_SUPABASE_URL` in `.env` (the project ref in the dashboard URL). In step 2, part A was first run in the wrong project.
 
 Also update `supabase/schema.sql` to the final state for fresh installs, keeping it idempotent.
 
@@ -262,7 +264,7 @@ If the session gets long, run `/compact` or start a new session after step 4, wi
   - `/oversikt` → Google login → back to `/oversikt`.
   - A new user creates a kasse and sees an empty dashboard.
   - A second user joins through `/bli-med/<code>`, sees the data read-only and no Registrer.
-  - The owner still sees **358 kr / 2 pantelapper**.
+  - The owner still sees the class's total (**370 kr / 3 pantelapper** on 2026-11-30; it was 358 kr before a 12 kr slip was added that day).
   - Refreshing a deep link works.
   - At 360 px wide there is no horizontal scrolling, and the contrast of the new landing elements is measured.
 
