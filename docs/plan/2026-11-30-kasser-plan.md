@@ -231,6 +231,7 @@ Work on the branch `feature/kasser` and merge to `main` at step 7.
    - Add a `vercel.json` SPA rewrite; check first whether refreshing `/historikk` returns 404 today.
    - Run the grep for `.or(`/`.filter(`/`dangerouslySetInnerHTML`.
    - Dry-run part B with `02_rls_entries_test.sql`, then run it for real.
+   - Google Auth Platform → Audience → **Publish app**. Only needed when people who aren't test users should be able to log in. Basic scopes need no app verification; only showing the app name and logo on Google's screen requires brand verification.
    - Run **Security Advisor**, merge to `main`, and test in production.
    - Optionally, turn off the Email provider.
 8. **Kasse page `/kasse`** (can move to the next session): members with roles, owner can promote, remove, generate a new code and rename, with component tests. Until it exists, teachers are promoted with one SQL line.
@@ -239,7 +240,7 @@ If the session gets long, run `/compact` or start a new session after step 4, wi
 
 ## You do this outside the code (step 1)
 1. **Google Cloud Console** → new project:
-   - OAuth consent screen: External; scopes `openid`, `email`, `profile`; set it to **In production**. Basic scopes need no verification.
+   - OAuth consent screen: External; scopes `openid`, `email`, `profile`. Keep the status on **Testing** during development, and add every account that tests under **Audience → Test users** (max 100). Publish in step 7.
    - Credentials → OAuth client (Web):
      - Origins: `http://localhost:5173` and `https://pantelappen-app.vercel.app`
      - Redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`

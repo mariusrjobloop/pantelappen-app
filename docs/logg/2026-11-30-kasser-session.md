@@ -30,7 +30,7 @@
   - **«Du har skrivetilgang»**: samme bruker som før.
   - **«ingen skrivetilgang»** og en bruker-ID: ny bruker, som gjøres til eier i steg 2.
 - [ ] Bestem hvilken Google-konto som skal eie klassens kasse: jobbkonto eller privat konto.
-- [ ] Google Auth Platform → **Audience → Publish app**. Den står på «Testing», og da kan bare testbrukere logge inn.
+- [ ] Google Auth Platform → **Audience → Test users**: legg til kontoene som skal teste (maks 100). Appen står bevisst på «Testing» under utviklingen, og da kan bare testbrukere logge inn. Publisering flyttes til steg 7.
 - [ ] Test med en elev- eller lærerkonto fra skolen. Skoler kan blokkere innlogging i andre apper.
 - [ ] Slett den nedlastede JSON-filen med client secret.
 - [ ] Til steg 2: aktiver `pgtap` under **Database → Extensions**.
