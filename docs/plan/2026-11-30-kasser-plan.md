@@ -96,7 +96,7 @@ Two migration files, so the live app keeps working until cutover:
 - Backfill: create the class's kasse, set `group_id` on all rows, and copy everyone in `admins` in as `owner`.
 
 **`supabase/migrations/2026-11-30_2_cutover.sql`: run when the new frontend is deployed**
-- Make `group_id` `not null`.
+- Part A gave `group_id` a temporary default (the class kasse, `d955f930-63a6-4f0c-9e48-bbef38c957ff`) so rows saved by the old app still land in that kasse. Part B first sets `group_id` on any rows that are still null, then drops the default and makes `group_id` `not null`.
 - New entry policies:
   - **select:** `private.is_group_member(group_id) and (deleted_at is null or private.can_write_group(group_id))`
   - **insert/update:** `private.can_write_group(group_id)`, applied in both `using` and `with check`
