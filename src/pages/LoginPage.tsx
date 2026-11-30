@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { CirclePlus, LogIn, LogOut, RotateCcw, UserRound } from 'lucide-react'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Alert } from '../components/ui/Alert'
@@ -12,7 +12,8 @@ import { authText } from '../lib/content/auth'
 import { loginContent } from '../lib/content/pages'
 
 export function LoginPage() {
-  const { status, user, isAdmin, adminCheckError, isCheckingAdmin, recheckAdmin, signIn, signOut } = useAuth()
+  const { status, user, isAdmin, adminCheckError, isCheckingAdmin, recheckAdmin, signIn, signInWithGoogle, signOut } =
+    useAuth()
 
   if (status === 'loading') {
     return (
@@ -64,17 +65,46 @@ export function LoginPage() {
   return (
     <>
       <PageHeader title={loginContent.title} intro={loginContent.intro} />
-      <LoginForm signIn={signIn} />
+      <LoginForm signIn={signIn} signInWithGoogle={signInWithGoogle} />
     </>
   )
 }
 
-function LoginForm({ signIn }: { signIn: ReturnType<typeof useAuth>['signIn'] }) {
+/**
+ * Midlertidig (steg 1): tilbake til denne siden, som da viser Konto. Der ser man om
+ * Google-kontoen ble koblet til samme bruker (skrivetilgang beholdt). Blir «fra»-siden i steg 4.
+ */
+const GOOGLE_RETURN_PATH = '/logg-inn'
+
+type LoginFormProps = {
+  signIn: ReturnType<typeof useAuth>['signIn']
+  signInWithGoogle: ReturnType<typeof useAuth>['signInWithGoogle']
+}
+
+function LoginForm({ signIn, signInWithGoogle }: LoginFormProps) {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  const [googleError, setGoogleError] = useState<string | null>(null)
+  const [googlePending, setGooglePending] = useState(false)
+
+  // Supabase legger ?error=… i adressen når Google-innloggingen avbrytes eller feiler.
+  // Vis bare en fast tekst, aldri teksten fra adressen.
+  const googleMessage = googleError ?? (searchParams.has('error') ? authText.googleCallbackError : null)
+
+  const handleGoogle = async () => {
+    setGooglePending(true)
+    setGoogleError(null)
+    const result = await signInWithGoogle(GOOGLE_RETURN_PATH)
+    // Ved suksess forlater nettleseren siden, så knappen blir stående som «Sender deg …».
+    if (!result.ok) {
+      setGooglePending(false)
+      setGoogleError(result.error)
+    }
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -95,7 +125,20 @@ function LoginForm({ signIn }: { signIn: ReturnType<typeof useAuth>['signIn'] })
 
   return (
     <Card heading={authText.formHeading} icon={LogIn} className="max-w-xl">
-      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 flex flex-col gap-6">
+      <div className="mt-6 flex flex-col gap-4">
+        {googleMessage && (
+          <Alert title={authText.errorTitle}>
+            <p>{googleMessage}</p>
+          </Alert>
+        )}
+        <Button size="lg" icon={LogIn} disabled={googlePending} onClick={() => void handleGoogle()} className="w-fit">
+          {googlePending ? authText.googlePending : authText.google}
+        </Button>
+      </div>
+
+      <p className="mt-8 border-t-2 border-border/40 pt-6 font-semibold text-ink-muted">{authText.passwordDivider}</p>
+
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-4 flex flex-col gap-6">
         {error && (
           <Alert title={authText.errorTitle}>
             <p>{error}</p>

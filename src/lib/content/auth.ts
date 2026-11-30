@@ -1,5 +1,11 @@
 export const authText = {
   formHeading: 'Admin-innlogging',
+  google: 'Logg inn med Google',
+  googlePending: 'Sender deg til Google …',
+  googleStartError: 'Klarte ikke å starte innloggingen med Google. Sjekk nettforbindelsen og prøv igjen.',
+  /** Fast tekst: feilmeldingen i adressen vises ikke, siden hvem som helst kan lage en lenke med egen tekst. */
+  googleCallbackError: 'Innloggingen med Google ble avbrutt eller feilet. Prøv igjen.',
+  passwordDivider: 'Eller med e-post og passord',
   email: 'E-post',
   password: 'Passord',
   submit: 'Logg inn',

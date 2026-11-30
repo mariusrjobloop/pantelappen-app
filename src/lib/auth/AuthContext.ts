@@ -13,6 +13,11 @@ export type AuthState = {
   adminCheckError: string | null
   isCheckingAdmin: boolean
   signIn: (email: string, password: string) => Promise<SignInResult>
+  /**
+   * Sender brukeren til Google. Etter innlogging kommer man tilbake til `returnTo`
+   * (bare interne stier godtas). Ved suksess forlater nettleseren siden.
+   */
+  signInWithGoogle: (returnTo?: string) => Promise<SignInResult>
   signOut: () => Promise<void>
   /** Spør databasen på nytt om brukeren er admin. */
   recheckAdmin: () => void

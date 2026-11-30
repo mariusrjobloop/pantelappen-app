@@ -13,7 +13,11 @@ export const isSupabaseConfigured = Boolean(url && publishableKey)
  * Legg ALDRI secret/service_role-nøkkelen i frontend.
  */
 export const supabase: SupabaseClient<Database> | null = isSupabaseConfigured
-  ? createClient<Database>(url!, publishableKey!)
+  ? createClient<Database>(url!, publishableKey!, {
+      // PKCE: Google sender en engangskode tilbake i adressen (?code=…), ikke selve tokenet.
+      // Klienten bytter koden mot en innlogging automatisk når siden lastes.
+      auth: { flowType: 'pkce' },
+    })
   : null
 
 /** Henter klienten, eller kaster en forståelig feil hvis .env ikke er satt opp. */

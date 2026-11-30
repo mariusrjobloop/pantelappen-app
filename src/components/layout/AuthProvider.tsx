@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Session } from '@supabase/supabase-js'
 import { AuthContext, type AuthState, type SignInResult } from '../../lib/auth/AuthContext'
+import { safeReturnPath } from '../../lib/auth/returnPath'
 import { authText } from '../../lib/content/auth'
 import { getSupabase, supabase } from '../../lib/supabase'
 
@@ -46,6 +47,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { ok: false, error: authText.genericError }
   }, [])
 
+  const signInWithGoogle = useCallback(async (returnTo?: string): Promise<SignInResult> => {
+    const { error } = await getSupabase().auth.signInWithOAuth({
+      provider: 'google',
+      // Bare interne stier, så innloggingen ikke kan brukes til å sende noen videre til et annet domene.
+      // Supabase sjekker i tillegg adressen mot «Redirect URLs» i dashboardet.
+      options: { redirectTo: `${window.location.origin}${safeReturnPath(returnTo)}` },
+    })
+    if (error) return { ok: false, error: authText.googleStartError }
+    return { ok: true }
+  }, [])
+
   const recheckAdmin = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: ['is_admin'] })
   }, [queryClient])
@@ -67,10 +79,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       adminCheckError: adminQuery.error?.message ?? null,
       isCheckingAdmin: adminQuery.isFetching,
       signIn,
+      signInWithGoogle,
       signOut,
       recheckAdmin,
     }),
-    [session, adminQuery.data, adminQuery.isError, adminQuery.error, adminQuery.isFetching, signIn, signOut, recheckAdmin],
+    [
+      session,
+      adminQuery.data,
+      adminQuery.isError,
+      adminQuery.error,
+      adminQuery.isFetching,
+      signIn,
+      signInWithGoogle,
+      signOut,
+      recheckAdmin,
+    ],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>
