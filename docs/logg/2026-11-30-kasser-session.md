@@ -21,7 +21,7 @@
 | 1 | Google-innlogging | ✅ Testet lokalt: Konto viste «Du har skrivetilgang». Google ble koblet til samme bruker, så admin-tilgangen er beholdt. |
 | 2 | Database del A + pgTAP-test | ✅ Migreringen er kjørt i Supabase, og alle 63 pgTAP-testene bestod der. |
 | 3 | Kassetilstand, data per kasse, testoppsett | ⏳ Neste |
-| 3–8 | Se planen | ⏳ |
+| 4–8 | Se planen | ⏳ |
 
 ### Steg 2: database del A
 **Filer**
