@@ -7,7 +7,6 @@ export type AuthState = {
   /** 'loading' mens vi sjekker om det finnes en lagret innlogging. */
   status: 'loading' | 'signedOut' | 'signedIn'
   user: User | null
-  signIn: (email: string, password: string) => Promise<SignInResult>
   /**
    * Sender brukeren til Google. Etter innlogging kommer man tilbake til `returnTo`
    * (bare interne stier godtas). Ved suksess forlater nettleseren siden.

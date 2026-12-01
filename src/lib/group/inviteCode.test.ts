@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeInviteCode } from './inviteCode'
+import { formatInviteCode, normalizeInviteCode } from './inviteCode'
+
+describe('formatInviteCode', () => {
+  it('viser koden med bindestrek, og den kan leses inn igjen', () => {
+    expect(formatInviteCode('ABCD2345')).toBe('ABCD-2345')
+    expect(normalizeInviteCode(formatInviteCode('ABCD2345'))).toBe('ABCD2345')
+  })
+})
 
 describe('normalizeInviteCode', () => {
   it('godtar gyldige koder, også med små bokstaver, mellomrom og bindestrek', () => {

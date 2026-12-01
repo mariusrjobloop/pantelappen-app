@@ -23,21 +23,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  const signIn = useCallback(async (email: string, password: string): Promise<SignInResult> => {
-    const { error } = await getSupabase().auth.signInWithPassword({ email, password })
-    if (!error) return { ok: true }
-    if (error.code === 'invalid_credentials') return { ok: false, error: authText.invalidCredentials }
-    if (error.code === 'over_request_rate_limit') return { ok: false, error: authText.rateLimited }
-    if (error.code === 'email_not_confirmed') return { ok: false, error: authText.emailNotConfirmed }
-    return { ok: false, error: authText.genericError }
-  }, [])
-
   const signInWithGoogle = useCallback(async (returnTo?: string): Promise<SignInResult> => {
     const { error } = await getSupabase().auth.signInWithOAuth({
       provider: 'google',
       // Bare interne stier, så innloggingen ikke kan brukes til å sende noen videre til et annet domene.
       // Supabase sjekker i tillegg adressen mot «Redirect URLs» i dashboardet.
-      options: { redirectTo: `${window.location.origin}${safeReturnPath(returnTo)}` },
+      options: {
+        redirectTo: `${window.location.origin}${safeReturnPath(returnTo)}`,
+        // Vis alltid Googles kontovelger. Ellers logges man rett inn med kontoen nettleseren
+        // allerede er logget inn med, og kan ikke bytte (f.eks. mellom skolekonto og privat konto).
+        queryParams: { prompt: 'select_account' },
+      },
     })
     if (error) return { ok: false, error: authText.googleStartError }
     return { ok: true }
@@ -53,11 +49,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       status: session === undefined ? 'loading' : session ? 'signedIn' : 'signedOut',
       user: session?.user ?? null,
-      signIn,
       signInWithGoogle,
       signOut,
     }),
-    [session, signIn, signInWithGoogle, signOut],
+    [session, signInWithGoogle, signOut],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

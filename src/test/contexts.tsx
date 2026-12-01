@@ -14,7 +14,6 @@ export function makeAuthState(userId: string | null, overrides: Partial<AuthStat
   return {
     status: userId ? 'signedIn' : 'signedOut',
     user: userId ? ({ id: userId, email: `${userId}@test.invalid` } as User) : null,
-    signIn: async () => ({ ok: true }),
     signInWithGoogle: async () => ({ ok: true }),
     signOut: async () => {},
     ...overrides,

@@ -6,8 +6,7 @@ export const dashboardContent = {
 
 export const loginContent = {
   title: 'Logg inn',
-  intro: 'Bare den som registrerer pant trenger å logge inn. Alle andre kan se oversikten uten konto.',
-  signedInTitle: 'Konto',
+  intro: 'Kassene er private. Logg inn for å se dem du er med i, eller for å opprette en ny.',
 } as const
 
 export const notFoundContent = {

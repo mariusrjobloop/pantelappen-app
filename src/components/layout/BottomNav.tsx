@@ -24,7 +24,6 @@ export function BottomNav({ items }: { items: ResolvedNavItem[] }) {
           <li key={to} className="flex justify-center">
             <NavLink
               to={to}
-              end={to === '/'}
               className="group flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 pt-1.5 pb-2 text-sm font-semibold"
             >
               {({ isActive }) =>

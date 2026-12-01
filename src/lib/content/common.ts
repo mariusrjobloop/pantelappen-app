@@ -35,16 +35,11 @@ type NavItem = {
   visibleFor: 'all' | 'writer'
 }
 
+/** Menyen i appen. Den vises bare for innloggede med en kasse (se rutevaktene i router.tsx). */
 export const navItems: readonly NavItem[] = [
-  { to: '/', label: 'Oversikt', visibleFor: 'all' },
+  { to: '/oversikt', label: 'Oversikt', visibleFor: 'all' },
   { to: '/historikk', label: 'Historikk', visibleFor: 'all' },
   { to: '/utgifter', label: 'Utgifter', visibleFor: 'all' },
   { to: '/registrer', label: 'Registrer', visibleFor: 'writer' },
+  { to: '/konto', label: 'Konto', visibleFor: 'all' },
 ]
-
-/** Siste menypunkt: endrer tekst etter om man er logget inn. */
-export const accountNav = {
-  to: '/logg-inn',
-  signedOutLabel: 'Logg inn',
-  signedInLabel: 'Konto',
-} as const

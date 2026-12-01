@@ -56,6 +56,20 @@ export const fakeSupabase = {
       state.calls.push({ method: 'from', args: [table] })
       return queryBuilder()
     },
+    rpc(fn: string, args?: unknown) {
+      state.calls.push({ method: 'rpc', args: [fn, args] })
+      return queryBuilder()
+    },
+    auth: {
+      async signInWithOAuth(options: unknown) {
+        state.calls.push({ method: 'auth.signInWithOAuth', args: [options] })
+        return { data: {}, error: state.result.error }
+      },
+      async signOut() {
+        state.calls.push({ method: 'auth.signOut', args: [] })
+        return { error: null }
+      },
+    },
   },
 }
 

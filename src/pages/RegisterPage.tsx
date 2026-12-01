@@ -1,15 +1,12 @@
 import { useSearchParams } from 'react-router'
-import { LogIn, Recycle, ShoppingBag } from 'lucide-react'
+import { Recycle, ShoppingBag } from 'lucide-react'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Alert } from '../components/ui/Alert'
-import { ButtonLink } from '../components/ui/ButtonLink'
 import { Card } from '../components/ui/Card'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { PantForm } from '../components/sections/register/PantForm'
 import { ExpenseForm } from '../components/sections/register/ExpenseForm'
 import { useActiveGroup } from '../hooks/useActiveGroup'
-import { useAuth } from '../hooks/useAuth'
-import { authText } from '../lib/content/auth'
 import { registerText } from '../lib/content/forms'
 
 type Kind = 'pant' | 'expense'
@@ -17,37 +14,16 @@ type Kind = 'pant' | 'expense'
 /** ?type=utgift i adressen åpner utgiftsskjemaet direkte (brukes av «Utgift»-knappen på oversikten). */
 const EXPENSE_PARAM = 'utgift'
 
+/** /registrer (bak RequireAuth og RequireGroup, så brukeren er innlogget og har en kasse). */
 export function RegisterPage() {
-  const { status } = useAuth()
-  const { status: groupStatus, canWrite } = useActiveGroup()
+  const { canWrite } = useActiveGroup()
   const [searchParams, setSearchParams] = useSearchParams()
   const kind: Kind = searchParams.get('type') === EXPENSE_PARAM ? 'expense' : 'pant'
 
   const setKind = (next: Kind) =>
     setSearchParams(next === 'expense' ? { type: EXPENSE_PARAM } : {}, { replace: true })
 
-  if (status === 'loading' || groupStatus === 'loading') {
-    return (
-      <p role="status" className="text-ink-muted">
-        {authText.checking}
-      </p>
-    )
-  }
-
-  if (status !== 'signedIn') {
-    return (
-      <>
-        <PageHeader title={registerText.title} />
-        <Alert title={registerText.needLogin}>
-          <ButtonLink to="/logg-inn" icon={LogIn}>
-            {registerText.needLoginLink}
-          </ButtonLink>
-        </Alert>
-      </>
-    )
-  }
-
-  // Leser, eller ikke med i noen kasse. Databasen avviser uansett skriving (RLS).
+  // Leser: menyen viser ikke Registrer, men adressen kan skrives inn. Databasen avviser uansett skriving (RLS).
   if (!canWrite) {
     return (
       <>

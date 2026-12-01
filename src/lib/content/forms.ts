@@ -54,6 +54,4 @@ export const registerText = {
   errorTitle: 'Klarte ikke å lagre',
   noPermission: 'Du har ikke skrivetilgang i denne kassen. Be eieren om tilgang.',
   genericError: 'Noe gikk galt. Sjekk nettforbindelsen og prøv igjen.',
-  needLogin: 'Du må være logget inn for å registrere.',
-  needLoginLink: 'Gå til innlogging',
 } as const

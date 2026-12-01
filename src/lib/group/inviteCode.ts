@@ -14,3 +14,13 @@ export function normalizeInviteCode(input: string | null | undefined): string | 
   const code = input.replace(/[\s-]/g, '').toUpperCase()
   return INVITE_CODE_PATTERN.test(code) ? code : null
 }
+
+/** «ABCD2345» → «ABCD-2345», lettere å lese opp og skrive av. normalizeInviteCode godtar begge. */
+export function formatInviteCode(code: string): string {
+  return `${code.slice(0, 4)}-${code.slice(4)}`
+}
+
+/** Adressen som deles. Koden er allerede gyldig (kommer fra databasen), så den trenger ingen escaping. */
+export function inviteLinkFor(origin: string, code: string): string {
+  return `${origin}/bli-med/${code}`
+}
