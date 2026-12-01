@@ -6,6 +6,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/figtree'
 import './index.css'
 import { AuthProvider } from './components/layout/AuthProvider'
+import { GroupProvider } from './components/layout/GroupProvider'
 import { queryClient } from './lib/queryClient'
 import { router } from './router'
 
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <GroupProvider>
+          <RouterProvider router={router} />
+        </GroupProvider>
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,

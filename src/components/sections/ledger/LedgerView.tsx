@@ -8,7 +8,7 @@ import { Select } from '../../ui/Select'
 import { PantForm } from '../register/PantForm'
 import { ExpenseForm } from '../register/ExpenseForm'
 import { LedgerTable } from './LedgerTable'
-import { useAuth } from '../../../hooks/useAuth'
+import { useActiveGroup } from '../../../hooks/useActiveGroup'
 import { useSetDeleted } from '../../../hooks/useUpdateEntry'
 import { expenseLedgerText, ledgerText, pantLedgerText } from '../../../lib/content/ledger'
 import { formatDateLong, formatKroner, formatMonth } from '../../../lib/format'
@@ -30,7 +30,7 @@ const ALL = ''
 export function LedgerView(props: LedgerViewProps) {
   const { kind } = props
   const text = kind === 'pant' ? pantLedgerText : expenseLedgerText
-  const { isAdmin } = useAuth()
+  const { canWrite } = useActiveGroup()
   const softDelete = useSetDeleted(kind)
 
   const [month, setMonth] = useState<string>(ALL)
@@ -150,7 +150,7 @@ export function LedgerView(props: LedgerViewProps) {
           rows={visible}
           caption={month === ALL ? text.caption : `${text.caption}, ${formatMonth(month)}`}
           textColumn={text.textColumn}
-          showActions={isAdmin === true}
+          showActions={canWrite}
           describe={describe}
           onEdit={(row) => {
             setStatus(null)
@@ -163,7 +163,7 @@ export function LedgerView(props: LedgerViewProps) {
         />
       )}
 
-      {isAdmin === true && (
+      {canWrite && (
         <>
           <Dialog
             open={editingId !== null}

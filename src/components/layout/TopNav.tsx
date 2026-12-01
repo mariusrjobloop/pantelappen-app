@@ -11,7 +11,6 @@ export function TopNav({ items }: { items: ResolvedNavItem[] }) {
           <li key={to}>
             <NavLink
               to={to}
-              end={to === '/'}
               className={({ isActive }) =>
                 `inline-flex min-h-tap items-center gap-2 rounded-full px-4 font-semibold transition-colors ${
                   isActive ? 'bg-brand text-on-brand' : 'text-ink hover:bg-surface-muted'

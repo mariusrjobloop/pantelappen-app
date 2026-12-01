@@ -12,7 +12,7 @@ import {
 import type { PantEntry } from '../types/models'
 
 function pant(amount_ore: number, pant_date: string): PantEntry {
-  return { id: pant_date + amount_ore, amount_ore, pant_date, note: null, created_at: '', updated_at: '', deleted_at: null }
+  return { id: pant_date + amount_ore, group_id: 'g1', amount_ore, pant_date, note: null, created_at: '', updated_at: '', deleted_at: null }
 }
 
 // Tirsdag 24. november 2026, uke 48

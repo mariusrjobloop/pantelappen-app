@@ -52,9 +52,6 @@ export const registerText = {
   savedPant: (ore: number, date: string) => `Lagret: ${formatKroner(ore)} i pant (${date}).`,
   savedExpense: (ore: number, desc: string) => `Lagret: ${formatKroner(ore)} brukt på «${desc}».`,
   errorTitle: 'Klarte ikke å lagre',
-  noPermission:
-    'Brukeren din har ikke skrivetilgang. Legg den til i admins-tabellen i Supabase (se README).',
+  noPermission: 'Du har ikke skrivetilgang i denne kassen. Be eieren om tilgang.',
   genericError: 'Noe gikk galt. Sjekk nettforbindelsen og prøv igjen.',
-  needLogin: 'Du må være logget inn som admin for å registrere.',
-  needLoginLink: 'Gå til innlogging',
 } as const

@@ -1,18 +1,19 @@
-import { NavLink, Outlet } from 'react-router'
-import { Recycle } from 'lucide-react'
+import { Outlet } from 'react-router'
 import { SkipLink } from '../ui/SkipLink'
-import { IconBadge } from '../ui/IconBadge'
 import { BottomNav } from './BottomNav'
+import { SiteBrand } from './SiteBrand'
+import { SiteFooter } from './SiteFooter'
 import { TopNav } from './TopNav'
 import { resolveNavItems } from './navigation'
-import { useAuth } from '../../hooks/useAuth'
+import { useActiveGroup } from '../../hooks/useActiveGroup'
 import { appContent } from '../../lib/content/common'
 
 const MAIN_ID = 'hovedinnhold'
 
+/** Rammen rundt appsidene (oversikt, historikk …), med meny. Rutevaktene ligger inni (se router.tsx). */
 export function AppLayout() {
-  const { status, isAdmin } = useAuth()
-  const items = resolveNavItems(isAdmin, status === 'signedIn')
+  const { canWrite, activeGroup } = useActiveGroup()
+  const items = resolveNavItems(canWrite)
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -20,18 +21,11 @@ export function AppLayout() {
 
       <header>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-5 pb-2 sm:pt-6">
-          <NavLink to="/" className="inline-flex min-h-tap w-fit items-center gap-3 rounded-2xl">
-            <IconBadge icon={Recycle} tone="green" size="md" className="-rotate-6" />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{appContent.wordmark}</span>
-              <span className="mt-1 text-sm text-ink-muted">{appContent.tagline}</span>
-            </span>
-          </NavLink>
+          <SiteBrand to="/oversikt" subtitle={activeGroup?.name ?? appContent.tagline} />
           <TopNav items={items} />
         </div>
       </header>
 
-      {/* Ekstra bunnmarg på mobil, så innholdet ikke havner bak bunnmenyen */}
       <main
         id={MAIN_ID}
         tabIndex={-1}
@@ -40,13 +34,7 @@ export function AppLayout() {
         <Outlet />
       </main>
 
-      <footer className="pb-28 sm:pb-0">
-        <p className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-8 text-ink-muted">
-          <Recycle aria-hidden="true" className="size-5 shrink-0" />
-          {appContent.footer}
-        </p>
-      </footer>
-
+      <SiteFooter aboveBottomNav />
       <BottomNav items={items} />
     </div>
   )
