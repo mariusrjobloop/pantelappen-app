@@ -5,6 +5,7 @@ import { LastPantCard } from '../components/sections/dashboard/LastPantCard'
 import { TotalsCard } from '../components/sections/dashboard/TotalsCard'
 import { TransactionList } from '../components/sections/dashboard/TransactionList'
 import { WeeklyChart } from '../components/sections/dashboard/WeeklyChart'
+import { useActiveGroup } from '../hooks/useActiveGroup'
 import { useExpenses } from '../hooks/useExpenses'
 import { usePantEntries } from '../hooks/usePantEntries'
 import { dashboardContent } from '../lib/content/pages'
@@ -16,10 +17,15 @@ const RECENT_LIMIT = 5
 export function DashboardPage() {
   const pant = usePantEntries()
   const expenses = useExpenses()
+  const { activeGroup } = useActiveGroup()
 
   return (
     <>
-      <PageHeader eyebrow={dashboardContent.eyebrow} title={dashboardContent.title} intro={dashboardContent.intro} />
+      <PageHeader
+        eyebrow={activeGroup ? dashboardContent.greeting(activeGroup.name) : undefined}
+        title={dashboardContent.title}
+        intro={dashboardContent.intro}
+      />
       <DataStatus queries={[pant, expenses]} />
       {pant.data && expenses.data && <DashboardCards pant={pant.data} expenses={expenses.data} />}
     </>
