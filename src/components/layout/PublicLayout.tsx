@@ -22,8 +22,10 @@ export function PublicLayout() {
       <header>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-5 pb-2 sm:pt-6">
           <SiteBrand to="/" subtitle={appContent.tagline} />
+          {/* Skjult under sm: på 360 px får ikke logo og knapp plass på én linje, og alle
+              offentlige sider har sin egen innloggingsknapp lenger ned. */}
           {status === 'signedOut' && !onLoginPage && (
-            <ButtonLink to="/logg-inn" variant="secondary" icon={LogIn}>
+            <ButtonLink to="/logg-inn" variant="secondary" icon={LogIn} className="shrink-0 max-sm:hidden">
               {authText.signIn}
             </ButtonLink>
           )}

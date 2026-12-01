@@ -6,7 +6,7 @@ Live at https://pantelappen-app.vercel.app. Vercel deploys `main`.
 ## Current work
 Moving from one public class kasse to private kasser per group, with Google login and a landing page.
 - **Plan:** [docs/plan/2026-11-30-kasser-plan.md](docs/plan/2026-11-30-kasser-plan.md). It has 8 steps; confirm with the user between steps.
-- **Branch:** `feature/kasser`. Merge to `main` only at step 7 (cutover).
+- **Branches:** one branch per step, made from `main` (e.g. `feature/forside` for step 5), merged to `main` through a PR when the step is done. Steps 1–4 (`feature/kasser`) were merged in PR #1, so they are live. Until step 7 (cutover), production has Google in Testing mode, no `vercel.json`, and old RLS on the entry tables; that is accepted, the class doesn't need the app meanwhile.
 - **Status and next step:** the newest file in [docs/logg/](docs/logg/).
 
 ## Stack and commands
