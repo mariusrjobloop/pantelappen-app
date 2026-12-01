@@ -35,7 +35,7 @@ npm run dev
 2. Gå til **Database → Extensions** og skru på `pgtap`. Den trengs bare for databasetestene.
 3. Gå til **SQL Editor → New query**, lim inn hele [supabase/schema.sql](supabase/schema.sql) og trykk **Run**. Filen kan kjøres flere ganger.
 
-   > **Midlertidig:** frem til cutover-migreringen (steg 7 i [planen](docs/plan/2026-11-30-kasser-plan.md)) beskriver `schema.sql` den gamle, offentlige utgaven. Kjør da også [supabase/migrations/2026-11-30_1_kasser.sql](supabase/migrations/2026-11-30_1_kasser.sql) etterpå. I steg 7 blir `schema.sql` oppdatert til den endelige utgaven.
+   `schema.sql` er for nye prosjekter. Det eksisterende prosjektet ble flyttet fra den gamle, offentlige utgaven med filene i [supabase/migrations/](supabase/migrations/). Begge veier gir samme database.
 
 4. Gå til **Project Settings → API Keys** og kopier *Project URL* og *Publishable key* inn i `.env`. Bruk aldri secret- eller service_role-nøkkelen i frontend.
 
@@ -65,7 +65,7 @@ Bytt ut koden og e-posten. Koden står på **Konto**-siden for eieren. SQL Edito
 
 ## Tilgang
 
-Dette er tilgangen etter cutover (steg 7). Tilgangen håndheves av Row Level Security og rettigheter i databasen. Rutevaktene i appen styrer bare hva som vises.
+Tilgangen håndheves av Row Level Security og rettigheter i databasen. Rutevaktene i appen styrer bare hva som vises.
 
 | Hvem | Kasser og medlemmer | Pantelapper og utgifter i kassen |
 |---|---|---|
@@ -91,7 +91,7 @@ Dette er tilgangen etter cutover (steg 7). Tilgangen håndheves av Row Level Sec
 1. Sjekk at SQL Editor er åpen i **samme prosjekt** som `VITE_SUPABASE_URL` i `.env` (prosjekt-ID-en står i adressen til dashboardet).
 2. Lim inn hele testfilen og trykk **Run**:
    - [01_kasser_test.sql](supabase/tests/01_kasser_test.sql) tester kasser, medlemskap, RPC-er, injeksjonsforsøk og katalogsjekker.
-   - `02_rls_entries_test.sql` tester tilgangen til pantelapper og utgifter. Den kommer i steg 7.
+   - [02_rls_entries_test.sql](supabase/tests/02_rls_entries_test.sql) tester tilgangen til pantelapper og utgifter: hvem som kan lese, registrere og endre, og hvilke kolonner.
 3. Første linje i resultatet sier om alle testene bestod. Under står én linje per test.
 
 Hver fil kjører i én transaksjon som avsluttes med `rollback`. Testbrukerne og testkassene forsvinner igjen, og ingen ekte data endres. Med Supabase CLI kan de samme filene kjøres med `supabase test db`.
