@@ -18,22 +18,21 @@ export type Database = {
       pant_entries: {
         Row: {
           id: string
-          /** Kan være null til migrering del B (steg 7). */
-          group_id: string | null
+          group_id: string
           amount_ore: number
           pant_date: string
           note: string | null
         } & Timestamps
         Insert: {
           id?: string
-          group_id?: string | null
+          group_id: string
           amount_ore: number
           pant_date?: string
           note?: string | null
         } & Partial<Timestamps>
         Update: {
           id?: string
-          group_id?: string | null
+          group_id?: string
           amount_ore?: number
           pant_date?: string
           note?: string | null
@@ -51,22 +50,21 @@ export type Database = {
       expenses: {
         Row: {
           id: string
-          /** Kan være null til migrering del B (steg 7). */
-          group_id: string | null
+          group_id: string
           amount_ore: number
           spent_date: string
           description: string
         } & Timestamps
         Insert: {
           id?: string
-          group_id?: string | null
+          group_id: string
           amount_ore: number
           spent_date?: string
           description: string
         } & Partial<Timestamps>
         Update: {
           id?: string
-          group_id?: string | null
+          group_id?: string
           amount_ore?: number
           spent_date?: string
           description?: string
@@ -134,18 +132,9 @@ export type Database = {
           },
         ]
       }
-      /** Fjernes i migrering del B (steg 7). */
-      admins: {
-        Row: { user_id: string; created_at: string }
-        Insert: { user_id: string; created_at?: string }
-        Update: { user_id?: string; created_at?: string }
-        Relationships: []
-      }
     }
     Views: { [_ in never]: never }
     Functions: {
-      /** Fjernes i migrering del B (steg 7). */
-      is_admin: { Args: never; Returns: boolean }
       create_group: { Args: { p_name: string }; Returns: string }
       join_group: { Args: { p_code: string }; Returns: string }
       get_group_members: {
