@@ -19,7 +19,7 @@ type CardProps = {
   /** Ikon i en brikke foran overskriften. */
   icon?: LucideIcon
   iconTone?: IconBadgeTone
-  /** Liten tekst over overskriften, f.eks. «Klassekassa». */
+  /** Liten tekst over overskriften, f.eks. kassenavnet «7B». */
   eyebrow?: string
   className?: string
 }

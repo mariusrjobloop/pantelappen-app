@@ -1,7 +1,8 @@
 export const dashboardContent = {
-  eyebrow: 'Hei, klassen!',
+  /** Kassenavnet er brukerstyrt, men vises bare som tekst (React escaper det). */
+  greeting: (groupName: string) => `Hei, ${groupName}!`,
   title: 'Oversikt',
-  intro: 'Slik står det til med klassens pantepenger.',
+  intro: 'Slik står det til med pantepengene.',
 } as const
 
 export const loginContent = {
@@ -12,5 +13,6 @@ export const loginContent = {
 export const notFoundContent = {
   title: 'Fant ikke siden',
   intro: 'Siden du lette etter finnes ikke.',
-  backLink: 'Tilbake til oversikten',
+  /** Forsiden sender innloggede videre til oversikten. */
+  backLink: 'Tilbake til forsiden',
 } as const

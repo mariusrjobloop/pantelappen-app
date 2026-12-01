@@ -1,6 +1,6 @@
 type PageHeaderProps = {
   title: string
-  /** Liten tekst over tittelen, f.eks. «Klassekassa». */
+  /** Liten tekst over tittelen, f.eks. kassenavnet «7B». */
   eyebrow?: string
   intro?: string
 }

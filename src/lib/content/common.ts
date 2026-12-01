@@ -2,10 +2,10 @@ export const appContent = {
   name: 'Pantebanken',
   /** Ordmerket i toppen skrives med små bokstaver, som en logo. */
   wordmark: 'pantebanken',
-  tagline: 'Klassens pantepenger',
+  tagline: 'Felles pantekasse',
   skipLink: 'Hopp til hovedinnhold',
   mainNavLabel: 'Hovedmeny',
-  footer: 'Pantepenger brukes til sosiale aktiviteter og nødvendige innkjøp.',
+  footer: 'Pantelapper inn, felles moro ut.',
 } as const
 
 /** Felles tekst for lasting/feil når data hentes fra databasen. */

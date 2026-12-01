@@ -13,11 +13,11 @@ type BalanceCardProps = {
 }
 
 export function BalanceCard({ summary }: BalanceCardProps) {
-  const { canWrite } = useActiveGroup()
+  const { canWrite, activeGroup } = useActiveGroup()
   const isNegative = summary.balanceOre < 0
 
   return (
-    <Card heading={text.heading} eyebrow={text.eyebrow} tone="brand" icon={Wallet} iconTone="surface">
+    <Card heading={text.heading} eyebrow={activeGroup?.name} tone="brand" icon={Wallet} iconTone="surface">
       <p className="mt-4 font-display text-hero font-extrabold tracking-tight">
         {formatKroner(summary.balanceOre)}
       </p>

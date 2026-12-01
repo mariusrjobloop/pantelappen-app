@@ -8,7 +8,8 @@ import { authText } from './lib/content/auth'
 import { registerText } from './lib/content/forms'
 import { landingContent } from './lib/content/landing'
 import { onboardingContent } from './lib/content/onboarding'
-import { loginContent } from './lib/content/pages'
+import { dashboardContent, loginContent, notFoundContent } from './lib/content/pages'
+import { dashboardText } from './lib/content/dashboard'
 import type { MemberGroup } from './types/models'
 
 vi.mock('./lib/supabase', async () => (await import('./test/fakeSupabase')).supabaseModuleMock)
@@ -177,5 +178,32 @@ describe('XSS: kassenavn er brukerstyrt og vises bare som tekst', () => {
     expect(screen.getByRole('heading', { name: `Inviter til «${evil}»` })).toBeInTheDocument()
     // Ingen <img> ble laget av navnet
     expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('i hilsenen og på saldokortet på /oversikt', async () => {
+    const { container } = renderRoute('/oversikt', {
+      group: makeGroupState({ activeGroup: evilGroups[0], groups: evilGroups }),
+    })
+
+    expect(await screen.findByText(dashboardContent.greeting(evil))).toBeInTheDocument()
+    const balance = await screen.findByRole('region', { name: dashboardText.balance.heading })
+    expect(within(balance).getByText(evil)).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+  })
+})
+
+describe('generelle tekster', () => {
+  it('oversikten hilser med kassenavnet og viser det på saldokortet', async () => {
+    renderRoute('/oversikt')
+
+    expect(await screen.findByText(dashboardContent.greeting(testGroup.name))).toBeInTheDocument()
+    const balance = await screen.findByRole('region', { name: dashboardText.balance.heading })
+    expect(within(balance).getByText(testGroup.name)).toBeInTheDocument()
+  })
+
+  it('404-siden lenker tilbake til forsiden', () => {
+    renderRoute('/finnes-ikke', { auth: signedOut() })
+
+    expect(screen.getByRole('link', { name: notFoundContent.backLink })).toHaveAttribute('href', '/')
   })
 })

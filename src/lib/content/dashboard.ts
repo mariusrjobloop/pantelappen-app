@@ -2,7 +2,6 @@ import { formatDecimal } from '../format'
 
 export const dashboardText = {
   balance: {
-    eyebrow: 'Klassekassa',
     heading: 'Saldo',
     pantIn: 'Pant inn',
     spent: 'Brukt',

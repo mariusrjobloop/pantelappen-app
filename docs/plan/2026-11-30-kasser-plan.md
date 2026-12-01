@@ -105,7 +105,7 @@ Two migration files, so the live app keeps working until cutover:
 - End with `notify pgrst, 'reload schema';` so the API sees the changes at once.
 - **Before running:** check that the SQL Editor is open in the same project as `VITE_SUPABASE_URL` in `.env` (the project ref in the dashboard URL). In step 2, part A was first run in the wrong project.
 
-Also update `supabase/schema.sql` to the final state for fresh installs, keeping it idempotent.
+Also update `supabase/schema.sql` to the final state for fresh installs, keeping it idempotent. This happens in step 7, together with part B, so the two are written once and checked against the same pgTAP tests (moved from step 6 on 2026-12-01).
 
 ---
 
@@ -228,11 +228,13 @@ Work on the branch `feature/kasser` and merge to `main` at step 7.
    - Update `loginContent`, `authText`, `registerText.noPermission` and «Tilbake til forsiden».
    - Update the meta description in `index.html`.
    - Update the README: setup, access table, and how to run the database tests.
-   - Update `schema.sql`.
+   - (`schema.sql` moved to step 7.)
 7. **Cutover.**
    - Add a `vercel.json` SPA rewrite; check first whether refreshing `/historikk` returns 404 today.
    - Run the grep for `.or(`/`.filter(`/`dangerouslySetInnerHTML`.
+   - Write part B and update `schema.sql` to the final state (A + B). Remove the "Midlertidig" note in the README.
    - Dry-run part B with `02_rls_entries_test.sql`, then run it for real.
+   - Fresh-install check: `schema.sql` in an empty project (or a transaction that ends in `rollback`) followed by both pgTAP files.
    - Google Auth Platform → Audience → **Publish app**. Only needed when people who aren't test users should be able to log in. Basic scopes need no app verification; only showing the app name and logo on Google's screen requires brand verification.
    - Run **Security Advisor**, merge to `main`, and test in production.
    - Optionally, turn off the Email provider.
