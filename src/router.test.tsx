@@ -110,7 +110,9 @@ describe('forsiden /', () => {
     renderRoute('/', { auth: signedOut() })
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('link', { name: landingContent.start })).toHaveAttribute('href', '/kom-i-gang')
+    const startLinks = screen.getAllByRole('link', { name: landingContent.start })
+    expect(startLinks.length).toBeGreaterThan(0)
+    startLinks.forEach((link) => expect(link).toHaveAttribute('href', '/kom-i-gang'))
     // Både i toppen og på siden
     const loginLinks = screen.getAllByRole('link', { name: landingContent.login })
     expect(loginLinks.length).toBeGreaterThan(0)

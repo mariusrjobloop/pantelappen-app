@@ -1,4 +1,4 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'onBrand' | 'onBrandOutline'
 export type ButtonSize = 'md' | 'lg'
 
 const base =
@@ -9,6 +9,10 @@ const variants: Record<ButtonVariant, string> = {
   secondary: 'border-2 border-border bg-surface text-ink hover:bg-surface-muted',
   danger: 'bg-negative text-on-negative hover:opacity-90',
   ghost: 'text-ink underline-offset-4 hover:bg-surface-muted hover:underline',
+  // For den grønne merkeflaten. Like i begge temaer, fordi flaten er lik (samme par som RoundAction, 10:1).
+  onBrand: 'bg-on-brand text-brand-action-icon hover:bg-on-brand/90',
+  // Mørkegrønn tekst og kant på grønt: 7,6:1
+  onBrandOutline: 'border-2 border-on-brand text-on-brand hover:bg-on-brand/10',
 }
 
 const sizes: Record<ButtonSize, string> = {
